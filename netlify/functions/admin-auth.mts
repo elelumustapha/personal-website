@@ -1,5 +1,7 @@
 // Signs the site's owner in to /admin with GitHub.
 // Needs GITHUB_OAUTH_CLIENT_ID and GITHUB_OAUTH_CLIENT_SECRET in the Netlify project's settings.
+// Ignores spaces and quotation marks picked up when a value was pasted in.
+const setting = (name: string) => Netlify.env.get(name)?.replace(/^[\s"'“”‘’]+|[\s"'“”‘’,;]+$/g, "");
 const COOKIE = "admin_auth_state";
 const cookie = (value: string, age: number) =>
   `${COOKIE}=${value}; Path=/api; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
@@ -25,8 +27,8 @@ const fail = (message: string, status = 400) => page("", message, status);
 
 export default async (req: Request) => {
   const url = new URL(req.url);
-  const id = Netlify.env.get("GITHUB_OAUTH_CLIENT_ID")?.trim();
-  const secret = Netlify.env.get("GITHUB_OAUTH_CLIENT_SECRET")?.trim();
+  const id = setting("GITHUB_OAUTH_CLIENT_ID");
+  const secret = setting("GITHUB_OAUTH_CLIENT_SECRET");
   if (!id || !secret) {
     return fail("Sign-in is not set up yet. The GitHub client ID or client secret is missing in Netlify, or the site has not been deployed since they were added.", 503);
   }
