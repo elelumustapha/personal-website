@@ -28,7 +28,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: draft, label: Draft, widget: boolean, default: true, hint: 'While this is on, visitors cannot see the post. Turn it off to publish.' }
-      - { name: date, label: Date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'D MMMM YYYY', time_format: false }
+      - { name: date, label: Date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'D MMMM YYYY', time_format: false, default: '{{now}}' }
       - { name: description, label: Short description, widget: text, required: false, hint: 'One sentence, shown in the blog list and when the link is shared.' }
       - { name: cover, label: Cover image, widget: image, required: false, hint: 'A wide picture works best.' }
       - { name: coverAlt, label: What the cover image shows, widget: string, required: false, hint: 'Read aloud to visitors who cannot see the picture.' }
