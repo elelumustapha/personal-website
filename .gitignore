@@ -4,3 +4,4 @@ dist
 public/admin/cms
 .env
 .DS_Store
+.netlify
