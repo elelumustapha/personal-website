@@ -22,6 +22,8 @@ const full = title ? `${title} | ${site.name}` : site.name;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
@@ -34,7 +36,7 @@ const full = title ? `${title} | ${site.name}` : site.name;
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="in">
-        <a class="name" href="/">{site.name}</a>
+        <a class="name" href="/"><img src="/logo.svg" alt="" width="38" height="38" />{site.name}</a>
         <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav">{(site.menu ?? []).map((m) => <a {...to(m.link)} aria-current={current(m.link)}>{m.label}</a>)}</nav>
       </div>
@@ -54,7 +56,7 @@ const full = title ? `${title} | ${site.name}` : site.name;
           {(links.socials ?? []).map((l) => <li><a {...to(l.link)}>{l.label}</a></li>)}
         </ul></div>
       </div>
-      <div class="in end"><p class="small">{footer.note}</p></div>
+      <div class="in end row"><img src="/logo.svg" alt="" width="30" height="30" /><p class="small">{footer.note}</p></div>
     </footer>
     <script>
       const b = document.getElementById('menu')!, n = document.getElementById('nav')!;
