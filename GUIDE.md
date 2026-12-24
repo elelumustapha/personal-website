@@ -6,7 +6,7 @@ Open <https://elelumustapha.netlify.app/admin/> and choose **Login with GitHub**
 
 1. Open **Blog posts** and press the button to add a new one.
 2. Fill in the title, a short description and the post. Add a cover image if you have one.
-3. Turn **Draft** off when you want visitors to see it. While it is on, only you can see the post, here in the admin area.
+3. Turn **Draft** off when you want visitors to see it. While it is on, the post doesn't appear on your website.
 4. Press **Publish**, then **Publish now**. The site updates by itself, usually within a few minutes.
 
 "Publish" saves your work. A post that is still a draft stays hidden even after you press it.
@@ -25,3 +25,7 @@ Open <https://elelumustapha.netlify.app/admin/> and choose **Login with GitHub**
 ## Messages from your contact form
 
 They are kept in your Netlify project, under **Forms**. You can turn on email notifications there too.
+
+## Keep in mind
+
+The website's code is public on GitHub. Visitors to the site can't see your drafts, but someone who looks on GitHub can read them, along with anything you uploaded and later deleted. Don't put passwords, keys or private details in a post, a draft or a file.
