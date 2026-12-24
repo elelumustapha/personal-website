@@ -16,8 +16,9 @@ const page = (script: string, message: string, status = 200) => {
       headers: {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "no-store",
-        "content-security-policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'`,
+        "content-security-policy": `default-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'`,
         "referrer-policy": "no-referrer",
+        "x-content-type-options": "nosniff",
         "set-cookie": cookie("", 0),
       },
     },
@@ -35,9 +36,10 @@ export default async (req: Request) => {
   const callback = `${url.origin}/api/callback`;
 
   if (url.pathname === "/api/auth") {
+    // public_repo is the narrowest access that can edit a public repository; it never reaches private ones.
     const state = crypto.randomUUID();
     const go = new URL("https://github.com/login/oauth/authorize");
-    go.search = new URLSearchParams({ client_id: id, redirect_uri: callback, scope: "repo", state }).toString();
+    go.search = new URLSearchParams({ client_id: id, redirect_uri: callback, scope: "public_repo", state }).toString();
     return new Response(null, {
       status: 302,
       headers: { location: go.href, "set-cookie": cookie(state, 600), "cache-control": "no-store" },
@@ -72,4 +74,8 @@ if(opener)opener.postMessage("authorizing:github",o);`,
   );
 };
 
-export const config = { path: ["/api/auth", "/api/callback"], method: "GET" };
+export const config = {
+  path: ["/api/auth", "/api/callback"],
+  method: "GET",
+  rateLimit: { action: "rate_limit", aggregateBy: "ip", windowSize: 60, windowLimit: 20 },
+};
