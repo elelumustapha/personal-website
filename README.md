@@ -8,8 +8,10 @@ An [Astro](https://astro.build) site. Everything visitors read lives in `src/con
 
 ## Setting up sign-in for the live admin area
 
-1. On GitHub, create an OAuth app with the callback address `https://api.netlify.com/auth/done`.
-2. In the Netlify project's settings, add GitHub as an OAuth provider with that app's client ID and secret.
+1. On GitHub, create an OAuth app with the callback address `https://YOUR-SITE/api/callback`.
+2. In the Netlify project, add its client ID and client secret as the environment variables `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`, then deploy again.
 3. Check that `repo` in `public/admin/config.yml` names this repository.
+
+If the site moves to its own domain, change the callback address in the GitHub OAuth app too.
 
 Never put the client secret in this repository.

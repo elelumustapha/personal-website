@@ -6,5 +6,12 @@
     <meta name="robots" content="noindex" />
     <title>Website admin</title>
   </head>
-  <body><script src="/admin/cms/decap-cms.js"></script></body>
+  <body>
+    <script>window.CMS_MANUAL_INIT = true;</script>
+    <script src="/admin/cms/decap-cms.js"></script>
+    <script>
+      // Sign-in runs on this site (netlify/functions/admin-auth.mts), whatever its address is.
+      CMS.init({ config: { backend: { base_url: location.origin, auth_endpoint: 'api/auth' } } });
+    </script>
+  </body>
 </html>
