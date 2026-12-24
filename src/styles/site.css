@@ -20,7 +20,7 @@ button,input,textarea{font:inherit;color:inherit}
 .small{font-size:15px;color:var(--soft)}.green .small{color:inherit;opacity:.8}
 header{position:sticky;top:0;z-index:5;background:var(--g);color:#f3f7ee}
 header .in{display:flex;align-items:center;justify-content:space-between;min-height:68px;flex-wrap:wrap}
-.name{font:700 21px var(--display);text-decoration:none;padding:10px 0}
+.name{display:inline-flex;align-items:center;gap:12px;font:700 21px var(--display);text-decoration:none;padding:10px 0}
 nav{display:flex;gap:4px}nav a{text-decoration:none;padding:10px 13px;border-radius:6px;font-weight:500}
 nav a:hover{background:#ffffff1f}nav a[aria-current]{background:#f3f7ee;color:var(--g)}
 #menu{display:none;min-height:44px;background:none;border:2px solid #f3f7ee;border-radius:6px;padding:6px 16px;color:inherit;font-weight:600}
