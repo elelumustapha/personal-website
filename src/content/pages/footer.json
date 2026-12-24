@@ -1,0 +1,36 @@
+{
+  "heading": "Have an idea? Let's build it.",
+  "text": "AI websites, mobile apps, motion graphics and flyers. Or just come and talk tech with me.",
+  "button": {
+    "label": "Connect with me",
+    "link": "/contact/"
+  },
+  "exploreHeading": "Explore",
+  "explore": [
+    {
+      "label": "My story",
+      "link": "/about/"
+    },
+    {
+      "label": "Projects",
+      "link": "/projects/"
+    },
+    {
+      "label": "Photos",
+      "link": "/photos/"
+    },
+    {
+      "label": "Blog",
+      "link": "/blog/"
+    },
+    {
+      "label": "CV",
+      "link": "/cv/"
+    }
+  ],
+  "findHeading": "Find me",
+  "chatLabel": "WhatsApp chat",
+  "channelLabel": "WhatsApp channel",
+  "emailLabel": "Email",
+  "note": "Elelu Mustapha, AI developer from Ilorin, Nigeria."
+}

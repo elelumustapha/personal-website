@@ -1,0 +1,37 @@
+{
+  "heroHeading": "I'm Elelu Mustapha, and I build with AI.",
+  "heroText": "I'm an AI developer making websites, mobile apps and designs with AI. I've been freelancing since 2019, and I give my very best to every project.",
+  "heroImage": "/images/uploads/portrait.jpg",
+  "heroImageAlt": "Elelu Mustapha smiling, in a red, white and blue checked shirt",
+  "button1": {
+    "label": "See my projects",
+    "link": "/projects/"
+  },
+  "button2": {
+    "label": "Connect with me",
+    "link": "/contact/"
+  },
+  "servicesHeading": "What I make with AI",
+  "services": [
+    {
+      "title": "Websites",
+      "text": "I've designed websites since 2019, starting with WordPress. Now I build them with AI."
+    },
+    {
+      "title": "Mobile apps",
+      "text": "AI mobile app development, from the first idea to something you can use on your phone."
+    },
+    {
+      "title": "Motion graphics and flyers",
+      "text": "Moving graphics, flyers and other designs, made with AI and a designer's eye."
+    }
+  ],
+  "allProjectsLabel": "All projects",
+  "techHeading": "Tech I work with",
+  "storyHeading": "I studied agriculture. I kept choosing the web.",
+  "storyText": "I was born in Ilorin, Kwara State, and I have always loved exploring the internet. I was learning web design around the same age that I went to university for agriculture. I did both.\n\nI'm a practising Muslim, I'm married, and I'm a bit talkative with the people I love.",
+  "storyButton": {
+    "label": "Read my story",
+    "link": "/about/"
+  }
+}

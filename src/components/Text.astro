@@ -1,0 +1,5 @@
+---
+import { paras } from '../lib/site';
+const { text } = Astro.props;
+---
+{paras(text).map((p) => <p>{p}</p>)}

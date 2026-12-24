@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import a from '../content/pages/about.json';
+import { img, to } from '../lib/site';
+type S = { heading: string; text: string; buttonLabel?: string; buttonLink?: string };
+const s = (a.sections ?? []) as S[];
+const pairs = Array.from({ length: Math.ceil(s.length / 2) }, (_, i) => s.slice(i * 2, i * 2 + 2));
+---
+<Base title="About">
+  <section class="green"><div class="in top"><h1>{a.heading}</h1></div>
+    {a.image && <img class="field" src={img(a.image, 1920)} alt={a.imageAlt} />}</section>
+  <section class="band"><div class="in"><h2>{a.journeyHeading}</h2>
+    <div class="steps">{(a.journey ?? []).map((j) => <div><b>{j.label}</b><p>{j.text}</p></div>)}</div></div></section>
+  {pairs.map((pair, i) => <section class:list={['band', i % 2 === 0 && 'mint']}><div class="in two">
+    {pair.map((x) => <div class="stack"><h2>{x.heading}</h2><Text text={x.text} />
+      {x.buttonLabel && <div class="row"><a class="btn" {...to(x.buttonLink)}>{x.buttonLabel}</a></div>}</div>)}
+  </div></section>)}
+</Base>

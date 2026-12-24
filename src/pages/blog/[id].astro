@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import t from '../../content/pages/blog.json';
+import { day, img, posts } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={d.title} description={d.description || undefined} image={d.cover && !d.cover.endsWith('.svg') ? d.cover : undefined}>
+  <section class="band"><div class="in"><article class="post">
+    <a class="back" href="/blog/">{t.backLabel}</a><h1>{d.title}</h1>
+    <time class="small" datetime={d.date.toISOString().slice(0, 10)}>{day(d.date)}</time>
+    {d.cover && <img src={img(d.cover, 1400)} alt={d.coverAlt} />}
+    <Content />
+  </article></div></section>
+</Base>

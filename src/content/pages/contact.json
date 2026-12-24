@@ -1,0 +1,17 @@
+{
+  "heading": "Let's talk",
+  "intro": "Bring me a project, a question, or your view on the latest AI news. I love talking, so don't be shy.",
+  "emailLabel": "Email",
+  "locationLabel": "Location",
+  "whatsappHeading": "Connect with me on WhatsApp",
+  "whatsappText": "Chat with me directly, or follow my channel.",
+  "chatLabel": "Chat on WhatsApp",
+  "channelLabel": "Follow my channel",
+  "followHeading": "Follow me",
+  "nameLabel": "Your name",
+  "yourEmailLabel": "Your email",
+  "messageLabel": "Message",
+  "sendLabel": "Send message",
+  "thanksHeading": "Thank you, I got your message.",
+  "thanksText": "I'll reply to you by email."
+}

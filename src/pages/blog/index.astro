@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Text from '../../components/Text.astro';
+import t from '../../content/pages/blog.json';
+import { day, img, posts } from '../../lib/site';
+const all = await posts();
+---
+<Base title={t.heading} description={t.intro}>
+  <section class="band"><div class="in"><h1>{t.heading}</h1><div class="lead"><Text text={t.intro} /></div>
+    <div class="posts">{all.map((p) => <a href={`/blog/${p.id}/`}>
+      {p.data.cover ? <img src={img(p.data.cover, 640)} alt="" loading="lazy" /> : <span class="ph"></span>}
+      <div><h3>{p.data.title}</h3>{p.data.description && <p>{p.data.description}</p>}</div>
+      <time class="small" datetime={p.data.date.toISOString().slice(0, 10)}>{day(p.data.date)}</time></a>)}
+      {all.length === 0 && <p>{t.emptyText}</p>}</div>
+  </div></section>
+</Base>

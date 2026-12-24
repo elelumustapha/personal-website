@@ -1,0 +1,43 @@
+{
+  "name": "Elelu Mustapha",
+  "description": "Elelu Mustapha is an AI developer in Ilorin, Nigeria, making websites, mobile apps and designs with AI.",
+  "shareImage": "/images/uploads/portrait.jpg",
+  "menu": [
+    {
+      "label": "Home",
+      "link": "/"
+    },
+    {
+      "label": "About",
+      "link": "/about/"
+    },
+    {
+      "label": "Projects",
+      "link": "/projects/"
+    },
+    {
+      "label": "Photos",
+      "link": "/photos/"
+    },
+    {
+      "label": "Blog",
+      "link": "/blog/"
+    },
+    {
+      "label": "CV",
+      "link": "/cv/"
+    },
+    {
+      "label": "Contact",
+      "link": "/contact/"
+    }
+  ],
+  "colours": {
+    "main": "#0d3b2a",
+    "background": "#faf8f1",
+    "tint": "#d5ead9",
+    "button": "#ff8068",
+    "highlight": "#2f8f5b",
+    "text": "#14231c"
+  }
+}

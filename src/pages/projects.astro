@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import Tech from '../components/Tech.astro';
+import Board from '../components/Board.astro';
+import t from '../content/pages/projects.json';
+import { img, projects, to } from '../lib/site';
+const all = await Promise.all((await projects()).map(async (p) => ({ ...p.data, Body: (await render(p)).Content })));
+---
+<Base title={t.heading} description={t.intro}>
+  <section class="band"><div class="in"><h1>{t.heading}</h1><div class="lead"><Text text={t.intro} /></div>
+    <div class="works">{all.map((p) => <article>
+      {p.image ? <img class="shot" src={img(p.image, 2000)} alt={p.imageAlt} loading="lazy" /> : <Board rows={10} />}
+      <div class="two"><div class="stack"><h2>{p.title}</h2>{p.link && <div class="row"><a class="btn" {...to(p.link)}>{p.linkLabel || 'Visit'}</a></div>}</div>
+        <div class="stack"><Text text={p.summary} /><p.Body />
+          {p.builtWith.length > 0 && <><h3>{t.builtWithLabel}</h3><Tech items={p.builtWith} /></>}</div></div>
+    </article>)}</div></div></section>
+  <section class="band flush"><div class="in two"><h2>{t.techHeading}</h2><Tech /></div></section>
+  {t.moreHeading && <section class="mint band"><div class="in two"><h2>{t.moreHeading}</h2><div class="stack"><Text text={t.moreText} /></div></div></section>}
+</Base>

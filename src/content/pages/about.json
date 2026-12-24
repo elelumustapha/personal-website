@@ -1,0 +1,48 @@
+{
+  "heading": "Agriculture and tech. Two different worlds, and I'm great at both.",
+  "image": "/images/uploads/field.svg",
+  "imageAlt": "Illustration of a planted field at sunrise",
+  "journeyHeading": "How I got here",
+  "journey": [
+    {
+      "label": "Ilorin",
+      "text": "I was born in Ilorin, Kwara State. I got the chance to explore the internet, and that is how I found web development."
+    },
+    {
+      "label": "2019",
+      "text": "I started out as a designer, and learned WordPress web design at Femtech."
+    },
+    {
+      "label": "Freelancing",
+      "text": "I did a ton of projects for clients. Many are no longer online, but they are where I sharpened my skill."
+    },
+    {
+      "label": "2019 to 2024",
+      "text": "I went to Al-Hikmah University and earned a Bachelor of Agriculture. It is very different from tech, and I'm glad I have both."
+    },
+    {
+      "label": "Now",
+      "text": "I'm focused heavily on AI development: websites, mobile apps, motion graphics and design."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Islam is my light",
+      "text": "I'm a practising Muslim, and I love Islam so much. It is who I am.\n\nI try to be an honest person. I won't claim to be the most honest one ever, but I am trying."
+    },
+    {
+      "heading": "\"Oh, are you really married?\"",
+      "text": "Yes, I am. I was born in 2003, and people are amazed that such a young man is married.\n\nIt comes from trying to follow my faith, and I'm a big advocate of marrying early."
+    },
+    {
+      "heading": "Talk to me about anything in tech",
+      "text": "I love connecting with people. AI and its latest updates, technology and world news will all get me going."
+    },
+    {
+      "heading": "What you get when we work together",
+      "text": "I like a challenge. If I don't know something yet, I learn it fast. Whatever project you bring me, I'll give it my best.",
+      "buttonLabel": "Connect with me",
+      "buttonLink": "/contact/"
+    }
+  ]
+}

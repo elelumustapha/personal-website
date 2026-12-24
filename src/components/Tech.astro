@@ -1,0 +1,5 @@
+---
+import tech from '../content/pages/tech.json';
+const { items = tech.items ?? [] } = Astro.props;
+---
+<ul class="chips">{items.map((t: string) => <li>{t}</li>)}</ul>

@@ -1,0 +1,63 @@
+{
+  "heading": "CV",
+  "pdf": "",
+  "downloadLabel": "Download PDF",
+  "jobTitle": "AI developer and web designer",
+  "about": "AI developer building websites, mobile apps and designs. Freelancing since 2019, a fast learner, and someone who enjoys a challenge.",
+  "sections": [
+    {
+      "heading": "Experience",
+      "items": [
+        {
+          "title": "Freelance designer and web developer",
+          "text": "2019 to now. Many client projects, starting with WordPress web design and now focused on AI development."
+        }
+      ]
+    },
+    {
+      "heading": "Projects",
+      "items": [
+        {
+          "title": "Draw Nigeria",
+          "text": "A shared board of blocks where people draw what represents Nigeria."
+        }
+      ]
+    },
+    {
+      "heading": "Tech stack",
+      "showTech": true,
+      "items": []
+    },
+    {
+      "heading": "Education",
+      "items": [
+        {
+          "title": "Bachelor of Agriculture (B.Agriculture)",
+          "text": "Al-Hikmah University, 2019 to 2024"
+        }
+      ]
+    },
+    {
+      "heading": "Training",
+      "items": [
+        {
+          "title": "WordPress web design",
+          "text": "Femtech"
+        },
+        {
+          "title": "Online courses",
+          "text": "Udemy"
+        }
+      ]
+    },
+    {
+      "heading": "Focus",
+      "items": [
+        {
+          "title": "",
+          "text": "AI web development, AI mobile app development, motion graphics and flyer design"
+        }
+      ]
+    }
+  ]
+}

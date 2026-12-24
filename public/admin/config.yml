@@ -1,0 +1,263 @@
+# The admin area at /admin. People sign in with GitHub, and only accounts that
+# can write to this repository can save changes.
+backend:
+  name: github
+  repo: elelumustapha/personal-website
+  branch: main
+  commit_messages:
+    create: 'Add {{collection}}: {{slug}}'
+    update: 'Update {{collection}}: {{slug}}'
+    delete: 'Delete {{collection}}: {{slug}}'
+local_backend: true # only takes effect on localhost
+publish_mode: simple
+media_folder: public/images/uploads
+public_folder: /images/uploads
+logo_url: /favicon.svg
+editor: { preview: false }
+slug: { encoding: ascii, clean_accents: true }
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/posts
+    create: true
+    slug: '{{slug}}'
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: draft, label: Draft, widget: boolean, default: true, hint: 'While this is on, visitors cannot see the post. Turn it off to publish.' }
+      - { name: date, label: Date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'D MMMM YYYY', time_format: false }
+      - { name: description, label: Short description, widget: text, required: false, hint: 'One sentence, shown in the blog list and when the link is shared.' }
+      - { name: cover, label: Cover image, widget: image, required: false, hint: 'A wide picture works best.' }
+      - { name: coverAlt, label: What the cover image shows, widget: string, required: false, hint: 'Read aloud to visitors who cannot see the picture.' }
+      - { name: body, label: Post, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    slug: '{{slug}}'
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    fields:
+      - { name: title, label: Name, widget: string }
+      - { name: draft, label: Draft, widget: boolean, default: false, hint: 'While this is on, visitors cannot see the project.' }
+      - { name: summary, label: Description, widget: text }
+      - { name: builtWith, label: Tech stack, widget: list, required: false, hint: 'Separate each one with a comma, such as Python, Django, PostgreSQL.' }
+      - { name: link, label: Link to the project, widget: string, required: false }
+      - { name: linkLabel, label: Button text, widget: string, required: false }
+      - { name: image, label: Picture or screenshot, widget: image, required: false, hint: 'Without one, the paintable block board is shown.' }
+      - { name: imageAlt, label: What the picture shows, widget: string, required: false }
+      - { name: featured, label: Show on the home page, widget: boolean, default: false, hint: 'The home page shows one project. If several are on, the lowest position wins.' }
+      - { name: order, label: Position in the list, widget: number, value_type: int, default: 1, hint: '1 is first.' }
+      - { name: body, label: More details, widget: markdown, required: false }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home
+        file: src/content/pages/home.json
+        fields:
+          - { name: heroHeading, label: Main heading, widget: string }
+          - { name: heroText, label: Introduction, widget: text }
+          - { name: heroImage, label: Your picture, widget: image, required: false }
+          - { name: heroImageAlt, label: What the picture shows, widget: string, required: false }
+          - name: button1
+            label: First button
+            widget: object
+            collapsed: true
+            fields: &button
+              - { name: label, label: Text, widget: string, required: false, hint: 'Leave empty to remove the button.' }
+              - { name: link, label: Link, widget: string, required: false, hint: 'A page such as /projects/, or a full address starting with https://' }
+          - { name: button2, label: Second button, widget: object, collapsed: true, fields: *button }
+          - { name: servicesHeading, label: Services heading, widget: string }
+          - name: services
+            label: Services
+            label_singular: Service
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: allProjectsLabel, label: All projects button text, widget: string, required: false }
+          - { name: techHeading, label: Tech stack heading, widget: string }
+          - { name: storyHeading, label: Story heading, widget: string }
+          - { name: storyText, label: Story text, widget: text, hint: 'Leave an empty line to start a new paragraph.' }
+          - { name: storyButton, label: Story button, widget: object, collapsed: true, fields: *button }
+      - name: about
+        label: About
+        file: src/content/pages/about.json
+        fields:
+          - { name: heading, label: Main heading, widget: string }
+          - { name: image, label: Wide picture, widget: image, required: false }
+          - { name: imageAlt, label: What the picture shows, widget: string, required: false }
+          - { name: journeyHeading, label: Journey heading, widget: string }
+          - name: journey
+            label: Journey steps
+            label_singular: Step
+            widget: list
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Year or title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: sections
+            label: Sections
+            label_singular: Section
+            widget: list
+            summary: '{{heading}}'
+            hint: 'Shown two side by side.'
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text, hint: 'Leave an empty line to start a new paragraph.' }
+              - { name: buttonLabel, label: Button text, widget: string, required: false }
+              - { name: buttonLink, label: Button link, widget: string, required: false }
+      - name: projects
+        label: Projects page text
+        file: src/content/pages/projects.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Introduction, widget: text, required: false }
+          - { name: builtWithLabel, label: Built with heading, widget: string }
+          - { name: techHeading, label: Tech stack heading, widget: string }
+          - { name: moreHeading, label: Last section heading, widget: string, required: false, hint: 'Leave empty to remove the section.' }
+          - { name: moreText, label: Last section text, widget: text, required: false }
+      - name: photos
+        label: Photos
+        file: src/content/pages/photos.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Introduction, widget: text, required: false }
+          - name: photos
+            label: Photos
+            label_singular: Photo
+            widget: list
+            summary: '{{alt}}'
+            hint: 'The first photo is shown largest. Drag to reorder.'
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: What the photo shows, widget: string }
+              - { name: caption, label: Caption, widget: string, required: false }
+      - name: blog
+        label: Blog page text
+        file: src/content/pages/blog.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Introduction, widget: text, required: false }
+          - { name: emptyText, label: Shown when there are no posts, widget: string }
+          - { name: backLabel, label: Back link text, widget: string }
+      - name: cv
+        label: CV
+        file: src/content/pages/cv.json
+        fields:
+          - { name: heading, label: Page heading, widget: string }
+          - { name: downloadLabel, label: Download button text, widget: string }
+          - { name: pdf, label: Your own CV file (PDF), widget: file, required: false, hint: 'If empty, the button lets visitors save this page as a PDF, so it always matches what is written here.' }
+          - { name: jobTitle, label: Job title, widget: string }
+          - { name: about, label: Short introduction, widget: text }
+          - name: sections
+            label: Sections
+            label_singular: Section
+            widget: list
+            summary: '{{heading}}'
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: showTech, label: Show my tech stack here, widget: boolean, default: false, required: false }
+              - name: items
+                label: Entries
+                label_singular: Entry
+                widget: list
+                required: false
+                summary: '{{title}} {{text}}'
+                fields:
+                  - { name: title, label: Title, widget: string, required: false }
+                  - { name: text, label: Text, widget: text, required: false }
+      - name: contact
+        label: Contact page text
+        file: src/content/pages/contact.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Introduction, widget: text }
+          - { name: emailLabel, label: Email label, widget: string }
+          - { name: locationLabel, label: Location label, widget: string }
+          - { name: whatsappHeading, label: WhatsApp heading, widget: string }
+          - { name: whatsappText, label: WhatsApp text, widget: text, required: false }
+          - { name: chatLabel, label: Chat button text, widget: string }
+          - { name: channelLabel, label: Channel button text, widget: string }
+          - { name: followHeading, label: Social links heading, widget: string }
+          - { name: nameLabel, label: Form name label, widget: string }
+          - { name: yourEmailLabel, label: Form email label, widget: string }
+          - { name: messageLabel, label: Form message label, widget: string }
+          - { name: sendLabel, label: Form button text, widget: string }
+          - { name: thanksHeading, label: Heading after sending, widget: string }
+          - { name: thanksText, label: Text after sending, widget: string }
+
+  - name: site
+    label: Site settings
+    files:
+      - name: links
+        label: Contact details and links
+        file: src/content/pages/links.json
+        fields:
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: location, label: Location, widget: string, required: false }
+          - { name: whatsappNumber, label: WhatsApp number, widget: string, required: false, hint: 'Include the country code, such as +234.' }
+          - { name: whatsappChannel, label: WhatsApp channel link, widget: string, required: false }
+          - name: socials
+            label: Social links
+            label_singular: Social link
+            widget: list
+            required: false
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Name, widget: string }
+              - { name: link, label: Link, widget: string }
+      - name: tech
+        label: Tech stack
+        file: src/content/pages/tech.json
+        description: Shown on the home page, the projects page and your CV.
+        fields:
+          - { name: items, label: Tech stack, widget: list, hint: 'Separate each one with a comma.' }
+      - name: settings
+        label: Name, menu and colours
+        file: src/content/pages/settings.json
+        fields:
+          - { name: name, label: Your name, widget: string }
+          - { name: description, label: Description for search engines, widget: text }
+          - { name: shareImage, label: Picture shown when the site is shared, widget: image, required: false }
+          - name: menu
+            label: Menu
+            label_singular: Menu link
+            widget: list
+            summary: '{{label}}'
+            fields: &link
+              - { name: label, label: Text, widget: string }
+              - { name: link, label: Link, widget: string }
+          - name: colours
+            label: Colours
+            widget: object
+            collapsed: true
+            hint: 'Keep the main and text colours dark and the background and tint light, so that words stay easy to read.'
+            fields:
+              - { name: main, label: Main (header and footer), widget: color, allowInput: true }
+              - { name: background, label: Background, widget: color, allowInput: true }
+              - { name: tint, label: Tinted sections, widget: color, allowInput: true }
+              - { name: button, label: Buttons, widget: color, allowInput: true }
+              - { name: highlight, label: Highlights, widget: color, allowInput: true }
+              - { name: text, label: Text, widget: color, allowInput: true }
+      - name: footer
+        label: Footer
+        file: src/content/pages/footer.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: text, label: Text, widget: text, required: false }
+          - { name: button, label: Button, widget: object, collapsed: true, fields: *button }
+          - { name: exploreHeading, label: First list heading, widget: string }
+          - { name: explore, label: First list, label_singular: Link, widget: list, summary: '{{label}}', fields: *link }
+          - { name: findHeading, label: Second list heading, widget: string }
+          - { name: chatLabel, label: WhatsApp chat text, widget: string }
+          - { name: channelLabel, label: WhatsApp channel text, widget: string }
+          - { name: emailLabel, label: Email text, widget: string }
+          - { name: note, label: Last line, widget: string }

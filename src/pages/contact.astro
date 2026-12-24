@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import t from '../content/pages/contact.json';
+import links from '../content/pages/links.json';
+import { chatLink, to } from '../lib/site';
+---
+<Base title="Contact" description={t.intro}>
+  <section class="band"><div class="in two"><div class="stack"><h1>{t.heading}</h1><Text text={t.intro} />
+    {links.email && <p><b>{t.emailLabel}</b><br /><a href={`mailto:${links.email}`}>{links.email}</a></p>}
+    {links.location && <p><b>{t.locationLabel}</b><br />{links.location}</p>}
+    {(chatLink || links.whatsappChannel) && <><h3>{t.whatsappHeading}</h3><Text text={t.whatsappText} /><div class="row">
+      {chatLink && <a class="btn" {...to(chatLink)}>{t.chatLabel}</a>}
+      {links.whatsappChannel && <a class="btn line" {...to(links.whatsappChannel)}>{t.channelLabel}</a>}</div></>}
+    {links.socials?.length > 0 && <><h3>{t.followHeading}</h3><div class="row links">{(links.socials ?? []).map((l) => <a {...to(l.link)}>{l.label}</a>)}</div></>}
+  </div>
+  <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="contact" />
+    <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+    <label>{t.nameLabel}<input name="name" autocomplete="name" required /></label>
+    <label>{t.yourEmailLabel}<input name="email" type="email" autocomplete="email" required /></label>
+    <label>{t.messageLabel}<textarea name="message" rows="6" required></textarea></label>
+    <div class="row"><button class="btn">{t.sendLabel}</button></div>
+  </form></div></section>
+</Base>

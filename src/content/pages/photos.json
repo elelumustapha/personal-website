@@ -1,0 +1,11 @@
+{
+  "heading": "Photos",
+  "intro": "A few moments away from the keyboard.",
+  "photos": [
+    {
+      "image": "/images/uploads/portrait.jpg",
+      "alt": "Elelu Mustapha smiling",
+      "caption": ""
+    }
+  ]
+}

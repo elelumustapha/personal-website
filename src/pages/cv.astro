@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import Tech from '../components/Tech.astro';
+import t from '../content/pages/cv.json';
+import site from '../content/pages/settings.json';
+import links from '../content/pages/links.json';
+import { chatLink, to } from '../lib/site';
+type S = { heading: string; showTech?: boolean; items?: { title?: string; text?: string }[] };
+---
+<Base title={t.heading} description={t.about}>
+  <section class="band cvpage"><div class="in">
+    <div class="stack mid noprint"><h1>{t.heading}</h1>
+      {t.pdf ? <a class="btn" href={t.pdf} download>{t.downloadLabel}</a> : <button class="btn" id="print">{t.downloadLabel}</button>}</div>
+    <div class="cv"><div class="stack mid"><h2>{site.name}</h2><p><b>{t.jobTitle}</b></p>
+      <div class="row links">{links.location && <span>{links.location}</span>}
+        {links.email && <a href={`mailto:${links.email}`}>{links.email}</a>}
+        {chatLink && <a {...to(chatLink)}>{links.whatsappNumber}</a>}
+        {(links.socials ?? []).map((l) => <a {...to(l.link)}>{l.label}</a>)}</div>
+      <Text text={t.about} /></div>
+      {(t.sections as S[]).map((s) => <section><h3>{s.heading}</h3><div class="stack">
+        {s.items?.map((i) => <p>{i.title && <b>{i.title}</b>}{i.title && i.text && <br />}{i.text}</p>)}
+        {s.showTech && <Tech />}</div></section>)}
+    </div></div></section>
+</Base>
+<script>document.getElementById('print')?.addEventListener('click', () => window.print());</script>

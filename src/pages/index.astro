@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import Tech from '../components/Tech.astro';
+import Board from '../components/Board.astro';
+import h from '../content/pages/home.json';
+import { img, projects, to } from '../lib/site';
+const all = await projects();
+const p = (all.find((x) => x.data.featured) ?? all[0])?.data;
+---
+<Base>
+  <section class="green hero"><div class="in">
+    <div class="stack"><h1>{h.heroHeading}</h1><Text text={h.heroText} />
+      <div class="row">
+        {h.button1?.label && <a class="btn" {...to(h.button1?.link)}>{h.button1?.label}</a>}
+        {h.button2?.label && <a class="btn line" {...to(h.button2?.link)}>{h.button2?.label}</a>}
+      </div></div>
+    {h.heroImage && <img class="pic" src={img(h.heroImage, 1120)} alt={h.heroImageAlt} width="560" height="560" />}
+  </div></section>
+  <section class="band"><div class="in"><h2>{h.servicesHeading}</h2>
+    <div class="do">{(h.services ?? []).map((s) => <div><h3>{s.title}</h3><p>{s.text}</p></div>)}</div></div></section>
+  {p && <section class="mint band"><div class="in two mid-y">
+    <div class="stack"><h2>{p.title}</h2><p>{p.summary}</p><div class="row">
+      {p.link && <a class="btn" {...to(p.link)}>{p.linkLabel || 'Visit'}</a>}
+      {h.allProjectsLabel && <a class="btn line" href="/projects/">{h.allProjectsLabel}</a>}</div></div>
+    {p.image ? <img class="shot" src={img(p.image, 1200)} alt={p.imageAlt} loading="lazy" /> : <Board />}
+  </div></section>}
+  <section class="band"><div class="in two"><h2>{h.techHeading}</h2><Tech /></div></section>
+  <section class="mint band"><div class="in two"><h2>{h.storyHeading}</h2>
+    <div class="stack"><Text text={h.storyText} />{h.storyButton?.label && <div class="row"><a class="btn" {...to(h.storyButton?.link)}>{h.storyButton?.label}</a></div>}</div></div></section>
+</Base>

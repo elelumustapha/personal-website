@@ -1,0 +1,24 @@
+{
+  "email": "elelumustapha@gmail.com",
+  "location": "Ilorin, Kwara State",
+  "whatsappNumber": "+234 701 759 4542",
+  "whatsappChannel": "https://whatsapp.com/channel/0029Va9Up5xLSmbfpRgvsS3v",
+  "socials": [
+    {
+      "label": "Instagram",
+      "link": "https://www.instagram.com/elelu_mustapha"
+    },
+    {
+      "label": "X",
+      "link": "https://x.com/elelu_mustapha"
+    },
+    {
+      "label": "LinkedIn",
+      "link": "https://www.linkedin.com/in/elelu-mustapha3"
+    },
+    {
+      "label": "GitHub",
+      "link": "https://github.com/elelumustapha"
+    }
+  ]
+}

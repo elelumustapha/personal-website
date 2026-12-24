@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/familjen-grotesk';
+import '../styles/site.css';
+import site from '../content/pages/settings.json';
+import links from '../content/pages/links.json';
+import footer from '../content/pages/footer.json';
+import { chatLink, to } from '../lib/site';
+const { title, description = site.description, image = site.shareImage, noindex = false } = Astro.props;
+const c = site.colours;
+const vars = `--g:${c.main};--bg:${c.background};--mint:${c.tint};--coral:${c.button};--leaf:${c.highlight};--ink:${c.text}`;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (link: string) => (link === '/' ? here === '/' : here.startsWith(link.replace(/\/?$/, '/'))) ? 'page' : undefined;
+const full = title ? `${title} | ${site.name}` : site.name;
+---
+<!doctype html>
+<html lang="en" style={vars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="theme-color" content={c.main} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="in">
+        <a class="name" href="/">{site.name}</a>
+        <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">{(site.menu ?? []).map((m) => <a {...to(m.link)} aria-current={current(m.link)}>{m.label}</a>)}</nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="green">
+      <div class="in big">
+        <div class="stack">
+          <h2>{footer.heading}</h2><p>{footer.text}</p>
+          {footer.button?.label && <div class="row"><a class="btn" {...to(footer.button?.link)}>{footer.button?.label}</a></div>}
+        </div>
+        <div><h3>{footer.exploreHeading}</h3><ul>{(footer.explore ?? []).map((l) => <li><a {...to(l.link)}>{l.label}</a></li>)}</ul></div>
+        <div><h3>{footer.findHeading}</h3><ul>
+          {chatLink && <li><a {...to(chatLink)}>{footer.chatLabel}</a></li>}
+          {links.whatsappChannel && <li><a {...to(links.whatsappChannel)}>{footer.channelLabel}</a></li>}
+          {links.email && <li><a href={`mailto:${links.email}`}>{footer.emailLabel}</a></li>}
+          {(links.socials ?? []).map((l) => <li><a {...to(l.link)}>{l.label}</a></li>)}
+        </ul></div>
+      </div>
+      <div class="in end"><p class="small">{footer.note}</p></div>
+    </footer>
+    <script>
+      const b = document.getElementById('menu')!, n = document.getElementById('nav')!;
+      b.addEventListener('click', () => b.setAttribute('aria-expanded', String(n.classList.toggle('open'))));
+    </script>
+  </body>
+</html>

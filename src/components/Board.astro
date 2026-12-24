@@ -1,0 +1,24 @@
+---
+// A small paintable block board, shown for a project that has no picture yet.
+const { rows = 16 } = Astro.props;
+const mid = Math.floor(rows / 2);
+const colour = (x: number, y: number) => {
+  if (x === 11 && y === mid - 3) return '#ff8068';
+  if ((y === mid && (x === 9 || x === 10)) || (y === mid - 1 && [9, 12, 13].includes(x)) || (y === mid - 2 && x === 13)) return '#2f8f5b';
+  if (x === 11 && y > mid - 3) return '#0d3b2a';
+  if (Math.hypot(x - 19.5, y - mid + 1.5) < 2.6) return '#ffc94d';
+  if (x < 8 || x > 15) return (x * 5 + y * 3) % 7 ? '#2f8f5b' : '#3a9d67';
+  return (x + y) % 5 ? '#fff' : '#f3f5ea';
+};
+---
+<svg class="board" viewBox={`0 0 480 ${rows * 20}`} role="img" aria-label="Illustration of a painted block board with a sun and a plant">
+  {Array.from({ length: rows * 24 }, (_, i) => <rect x={(i % 24) * 20} y={Math.floor(i / 24) * 20} width="19" height="19" fill={colour(i % 24, Math.floor(i / 24))} />)}
+</svg>
+<script>
+  const paint = ['#ff8068', '#ffc94d', '#0d3b2a', '#ffffff', '#2f8f5b'];
+  let n = 0;
+  document.querySelectorAll('.board').forEach((b) => b.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t.matches('rect')) t.setAttribute('fill', paint[n++ % paint.length]);
+  }));
+</script>

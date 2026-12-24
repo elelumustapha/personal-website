@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import t from '../content/pages/photos.json';
+import { img } from '../lib/site';
+---
+<Base title={t.heading} description={t.intro}>
+  <section class="band"><div class="in"><h1>{t.heading}</h1><div class="lead"><Text text={t.intro} /></div>
+    <div class="gal">{(t.photos ?? []).map((p, i) => <figure><a href={img(p.image, 2000)}><img src={img(p.image, i ? 700 : 1200)} alt={p.alt} loading={i ? 'lazy' : 'eager'} /></a>{p.caption && <figcaption>{p.caption}</figcaption>}</figure>)}</div>
+  </div></section>
+</Base>
