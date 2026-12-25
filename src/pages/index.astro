@@ -4,9 +4,11 @@ import Text from '../components/Text.astro';
 import Tech from '../components/Tech.astro';
 import Board from '../components/Board.astro';
 import h from '../content/pages/home.json';
-import { img, projects, to } from '../lib/site';
+import t from '../content/pages/projects.json';
+import { hasPage, img, projects, to } from '../lib/site';
 const all = await projects();
-const p = (all.find((x) => x.data.featured) ?? all[0])?.data;
+const top = all.find((x) => x.data.featured) ?? all[0];
+const p = top?.data;
 ---
 <Base>
   <section class="green hero"><div class="in">
@@ -21,7 +23,7 @@ const p = (all.find((x) => x.data.featured) ?? all[0])?.data;
     <div class="do">{(h.services ?? []).map((s) => <div><h3>{s.title}</h3><p>{s.text}</p></div>)}</div></div></section>
   {p && <section class="mint band"><div class="in two mid-y">
     <div class="stack"><h2>{p.title}</h2><p>{p.summary}</p><div class="row">
-      {p.link && <a class="btn" {...to(p.link)}>{p.linkLabel || 'Visit'}</a>}
+      {p.link ? <a class="btn" {...to(p.link)}>{p.linkLabel || 'Visit'}</a> : hasPage(p) && <a class="btn" href={`/projects/${top.id}/`}>{t.detailsLabel}</a>}
       {h.allProjectsLabel && <a class="btn line" href="/projects/">{h.allProjectsLabel}</a>}</div></div>
     {p.image ? <img class="shot" src={img(p.image, 1200)} alt={p.imageAlt} loading="lazy" /> : <Board />}
   </div></section>}

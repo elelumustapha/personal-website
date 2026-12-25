@@ -53,6 +53,46 @@ collections:
       - { name: featured, label: Show on the home page, widget: boolean, default: false, hint: 'The home page shows one project. If several are on, the lowest position wins.' }
       - { name: order, label: Position in the list, widget: number, value_type: int, default: 1, hint: '1 is first.' }
       - { name: body, label: More details, widget: markdown, required: false }
+      - { name: file, label: File to open (such as a PDF), widget: file, required: false, hint: 'Shown on the full project page.' }
+      - { name: fileLabel, label: File button text, widget: string, required: false }
+      - name: gallery
+        label: More pictures
+        label_singular: Picture
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{caption}}'
+        hint: 'Adding pictures, colours or fonts gives the project a full page of its own.'
+        fields:
+          - { name: image, label: Picture, widget: image }
+          - { name: alt, label: What the picture shows, widget: string }
+          - { name: caption, label: Caption, widget: string, required: false }
+          - { name: background, label: Background, widget: select, required: false, hint: 'For logos with a see-through background.', options: [{ label: White, value: white }, { label: Cream, value: cream }, { label: Dark green, value: green }] }
+          - { name: wide, label: Full width, widget: boolean, required: false, default: false }
+      - name: colours
+        label: Colours
+        label_singular: Colour
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{name}} {{code}}'
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: code, label: Colour, widget: color, allowInput: true, pattern: ['^#[0-9a-fA-F]{6}$', 'Use a code such as #0d3b2a'] }
+          - { name: use, label: What it is for, widget: string, required: false }
+      - name: fonts
+        label: Fonts
+        label_singular: Font
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{name}}'
+        hint: 'A font shows in its own letters only if this website uses it (Familjen Grotesk and Figtree).'
+        fields:
+          - { name: name, label: Font name, widget: string }
+          - { name: sample, label: Sample words, widget: string }
+          - { name: use, label: What it is for, widget: string, required: false }
+          - { name: link, label: Link to the font, widget: string, required: false }
 
   - name: pages
     label: Pages
@@ -121,6 +161,11 @@ collections:
           - { name: heading, label: Heading, widget: string }
           - { name: intro, label: Introduction, widget: text, required: false }
           - { name: builtWithLabel, label: Built with heading, widget: string }
+          - { name: detailsLabel, label: Full project button text, widget: string }
+          - { name: backLabel, label: Back link text, widget: string }
+          - { name: galleryHeading, label: Pictures heading, widget: string }
+          - { name: coloursHeading, label: Colours heading, widget: string }
+          - { name: fontsHeading, label: Fonts heading, widget: string }
           - { name: techHeading, label: Tech stack heading, widget: string }
           - { name: moreHeading, label: Last section heading, widget: string, required: false, hint: 'Leave empty to remove the section.' }
           - { name: moreText, label: Last section text, widget: text, required: false }

@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Text from '../../components/Text.astro';
+import Tech from '../../components/Tech.astro';
+import t from '../../content/pages/projects.json';
+import { hasPage, img, projects, to } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await projects()).filter((p) => hasPage(p.data)).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const p = project.data;
+const rgb = (code: string) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
+const dark = (code: string) => { const [r, g, b] = rgb(code); return r * 0.299 + g * 0.587 + b * 0.114 < 110; };
+---
+<Base title={p.title} description={p.summary || undefined} image={p.image && !p.image.endsWith('.svg') ? p.image : undefined}>
+  <section class="band"><div class="in"><div class="stack">
+    <a class="back" href="/projects/">{t.backLabel}</a><h1>{p.title}</h1><Text text={p.summary} />
+    {(p.file || p.link) && <div class="row">
+      {p.file && <a class="btn" href={p.file} target="_blank" rel="noopener">{p.fileLabel || 'Open the file'}</a>}
+      {p.link && <a class:list={['btn', { line: p.file }]} {...to(p.link)}>{p.linkLabel || 'Visit'}</a>}</div>}
+    {p.image && <img class="shot cover" src={img(p.image, 2000)} alt={p.imageAlt} />}
+  </div></div></section>
+  <section class="band flush"><div class="in details"><Content /></div></section>
+  {p.gallery.length > 0 && <section class="mint band"><div class="in"><h2>{t.galleryHeading}</h2>
+    <div class="work">{p.gallery.map((g) => <figure class:list={{ wide: g.wide }}>
+      <div class:list={['frame', g.background && `on-${g.background}`]}><img src={img(g.image, g.wide ? 2000 : 1200)} alt={g.alt} loading="lazy" /></div>
+      {g.caption && <figcaption>{g.caption}</figcaption>}</figure>)}</div></div></section>}
+  {p.colours.length > 0 && <section class="band"><div class="in"><h2>{t.coloursHeading}</h2>
+    <ul class="swatches">{p.colours.map((c) => <li style={`background:${c.code};color:${dark(c.code) ? '#fff' : '#000'}`}>
+      <h3>{c.name}</h3><span>{c.code.toUpperCase()}</span><span>RGB {rgb(c.code).join(', ')}</span>{c.use && <span>{c.use}</span>}</li>)}</ul></div></section>}
+  {p.fonts.length > 0 && <section class="band flush"><div class="in"><h2>{t.fontsHeading}</h2>
+    <div class="fonts">{p.fonts.map((f) => <div style={`--font:'${f.name.replace(/[^\w -]/g, '')} Variable'`}>
+      <p class="sample">{f.sample}</p><h3>{f.link ? <a {...to(f.link)}>{f.name}</a> : f.name}</h3><p>{f.use}</p>
+      <p class="letters">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p></div>)}</div></div></section>}
+  {p.builtWith.length > 0 && <section class="band flush"><div class="in two"><h2>{t.builtWithLabel}</h2><Tech items={p.builtWith} /></div></section>}
+</Base>

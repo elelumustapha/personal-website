@@ -17,6 +17,7 @@ Open <https://elelumustapha.netlify.app/admin/> and choose **Login with GitHub**
 | --- | --- |
 | The words and pictures on a page | **Pages**, then the page |
 | Your projects and what they were built with | **Projects** |
+| A full page for a project, with pictures, a PDF, colours and fonts | **Projects**, open the project, then **More pictures**, **File to open**, **Colours** or **Fonts** |
 | Your photos | **Pages**, then **Photos** |
 | Your email, WhatsApp and social links, everywhere at once | **Site settings**, then **Contact details and links** |
 | The tech stack on your home page, projects page and CV | **Site settings**, then **Tech stack** |

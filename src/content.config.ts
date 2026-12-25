@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const text = z.string().nullish().transform((v) => v ?? '');
+const list = <T extends z.ZodType>(item: T) => z.array(item).nullish().transform((v) => v ?? []);
 
 export const collections = {
   posts: defineCollection({
@@ -19,6 +20,10 @@ export const collections = {
       featured: z.boolean().default(false), draft: z.boolean().default(false),
       link: text, linkLabel: text, image: text, imageAlt: text,
       builtWith: z.array(z.string()).nullish().transform((v) => v ?? []),
+      file: text, fileLabel: text,
+      gallery: list(z.object({ image: text, alt: text, caption: text, background: text, wide: z.boolean().default(false) })),
+      colours: list(z.object({ name: text, code: z.string().regex(/^#[0-9a-f]{6}$/i), use: text })),
+      fonts: list(z.object({ name: text, sample: text, use: text, link: text })),
     }),
   }),
 };
