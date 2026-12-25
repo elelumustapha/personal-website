@@ -20,4 +20,8 @@ export const posts = async () =>
 export const projects = async () =>
   (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
 
+/** A project with pictures, colours or fonts gets a page of its own. */
+export const hasPage = (p: { gallery: unknown[]; colours: unknown[]; fonts: unknown[] }) =>
+  p.gallery.length + p.colours.length + p.fonts.length > 0;
+
 export const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
