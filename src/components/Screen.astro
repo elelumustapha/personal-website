@@ -1,0 +1,8 @@
+---
+// One app or website screen in a simple frame. Choosing it opens the full-size picture.
+import { img } from '../lib/site';
+const { image, alt, device = 'phone', eager = false } = Astro.props;
+---
+<a class:list={['screen', device]} href={image} target="_blank" rel="noopener">
+  <img src={img(image, device === 'phone' ? 800 : 2000)} alt={alt} width={device === 'phone' ? 1170 : 2880} height={device === 'phone' ? 2532 : 1800} loading={eager ? 'eager' : 'lazy'} />
+</a>

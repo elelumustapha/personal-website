@@ -1,0 +1,63 @@
+---
+// A full case study, built from the sections written in the admin area.
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/scheherazade-new/arabic-400.css';
+import '../styles/case.css';
+import Text from './Text.astro';
+import Screen from './Screen.astro';
+import Swatches from './Swatches.astro';
+import Fonts from './Fonts.astro';
+import t from '../content/pages/projects.json';
+import { dark, img, to } from '../lib/site';
+const { project: p } = Astro.props;
+const c = p.theme;
+const vars = c ? [c.main && `--g:${c.main}`, c.background && `--bg:${c.background}`, c.tint && `--mint:${c.tint}`,
+  c.button && `--coral:${c.button};--on:${dark(c.button) ? '#fff' : '#14231c'}`].filter(Boolean).join(';') : undefined;
+const tone = { plain: '', white: 'white', tint: 'mint', main: 'green' };
+---
+<article class="case" style={vars}>
+  <section class="green cover-band"><div class="in">
+    <div class="stack"><a class="back" href="/projects/">{t.backLabel}</a><h1>{p.title}</h1><Text text={p.summary} />
+      {(p.link || p.file) && <div class="row">
+        {p.link && <a class="btn" {...to(p.link)}>{p.linkLabel || 'Visit'}</a>}
+        {p.file && <a class="btn line" href={p.file} target="_blank" rel="noopener">{p.fileLabel || 'Open the file'}</a>}</div>}</div>
+    {p.coverScreens.length > 0 ? <div class="trio">{p.coverScreens.map((s) => <Screen {...s} eager />)}</div>
+      : p.image && <img class="shot" src={img(p.image, 2000)} alt={p.imageAlt} />}
+  </div></section>
+  <section class="white band opening"><div class="in two">
+    <div class="intro"><slot /></div>
+    {p.facts.length > 0 && <dl class="facts">{p.facts.map((f) => <div><dt>{f.title}</dt><dd>{f.text}</dd></div>)}</dl>}
+  </div></section>
+  {p.sections.map((s) => <section class:list={['band', tone[s.background]]}><div class="in">
+    {(s.heading || s.text) && <div class="head"><h2>{s.heading}</h2><div class="stack"><Text text={s.text} /></div></div>}
+    {s.type === 'points' && <div class:list={['points', s.layout, { with: s.screen?.image }]}>
+      <Fragment>{s.layout === 'steps'
+        ? <ol>{s.items.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}</ol>
+        : <ul>{s.items.map((i) => <li><h3>{i.title}</h3>{i.text && <p>{i.text}</p>}</li>)}</ul>}</Fragment>
+      {s.screen?.image && <figure><Screen image={s.screen.image} alt={s.screen.alt} />{s.screen.text && <figcaption>{s.screen.text}</figcaption>}</figure>}
+    </div>}
+    {s.type === 'screens' && <div class:list={['screens', s.layout, `of-${s.device}`]} {...(s.layout === 'beside' ? {} : { tabindex: 0, role: 'group', 'aria-label': `${s.heading || 'More'} screens` })}>
+      {s.items.map((i) => <figure><Screen image={i.image} alt={i.alt} device={s.device} />
+        <figcaption><h3>{i.title}</h3><p>{i.text}</p></figcaption></figure>)}</div>}
+    {s.type === 'table' && <table><thead><tr>{s.columns.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{s.rows.map((r) => <tr>{[r.a, r.b, r.c].slice(0, s.columns.length).map((v, n) => n
+        ? <td data-label={s.columns[n]}>{v}</td> : <th scope="row">{v}</th>)}</tr>)}</tbody></table>}
+    {s.type === 'style' && <>{p.colours.length > 0 && <Swatches items={p.colours} />}{p.fonts.length > 0 && <Fonts items={p.fonts} />}
+      {s.image && <img class="sheet" src={img(s.image, 1200)} alt={s.alt} loading="lazy" />}</>}
+  </div></section>)}
+  <dialog id="viewer" aria-label="Full-size picture"><button class="btn" type="button">Close</button><img alt="" /></dialog>
+</article>
+<script>
+  const viewer = document.getElementById('viewer') as HTMLDialogElement;
+  const big = viewer.querySelector('img')!;
+  document.querySelectorAll<HTMLAnchorElement>('a.screen').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    big.src = a.href;
+    big.alt = a.querySelector('img')!.alt;
+    viewer.classList.toggle('tall', a.classList.contains('phone'));
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', (e) => { if (e.target !== big) viewer.close(); });
+  viewer.addEventListener('close', () => big.removeAttribute('src'));
+</script>

@@ -1,0 +1,6 @@
+---
+import { dark, rgb } from '../lib/site';
+const { items } = Astro.props;
+---
+<ul class="swatches">{items.map((c) => <li style={`background:${c.code};color:${dark(c.code) ? '#fff' : '#000'}`}>
+  <h3>{c.name}</h3><span>{c.code.toUpperCase()}</span><span>RGB {rgb(c.code).join(', ')}</span>{c.use && <span>{c.use}</span>}</li>)}</ul>
