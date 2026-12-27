@@ -1,7 +1,7 @@
 ---
 title: "Elelu Mustapha brand identity"
 summary: "The logo, colours, fonts and style behind this website, designed as one set."
-order: 2
+order: 3
 featured: false
 draft: false
 link: ""

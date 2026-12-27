@@ -1,0 +1,9 @@
+---
+import { to } from '../lib/site';
+const { items } = Astro.props;
+const family = (name: string) => { const n = name.replace(/[^\w -]/g, ''); return `--font:'${n} Variable','${n}'`; };
+const arabic = (text: string) => /[\u0600-\u06ff]/.test(text);
+---
+<div class="fonts">{items.map((f) => <div style={family(f.name)}>
+  <p class="sample" lang={arabic(f.sample) ? 'ar' : undefined}>{f.sample}</p><h3>{f.link ? <a {...to(f.link)}>{f.name}</a> : f.name}</h3><p>{f.use}</p>
+  {!arabic(f.sample) && <p class="letters">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>}</div>)}</div>

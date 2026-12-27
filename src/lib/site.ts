@@ -20,8 +20,11 @@ export const posts = async () =>
 export const projects = async () =>
   (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
 
-/** A project with pictures, colours or fonts gets a page of its own. */
-export const hasPage = (p: { gallery: unknown[]; colours: unknown[]; fonts: unknown[] }) =>
-  p.gallery.length + p.colours.length + p.fonts.length > 0;
+/** A project with pictures, colours, fonts or case study sections gets a page of its own. */
+export const hasPage = (p: { gallery: unknown[]; colours: unknown[]; fonts: unknown[]; sections: unknown[] }) =>
+  p.gallery.length + p.colours.length + p.fonts.length + p.sections.length > 0;
+
+export const rgb = (code: string) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
+export const dark = (code: string) => { const [r, g, b] = rgb(code); return r * 0.299 + g * 0.587 + b * 0.114 < 110; };
 
 export const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

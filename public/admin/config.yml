@@ -87,12 +87,127 @@ collections:
         required: false
         collapsed: true
         summary: '{{name}}'
-        hint: 'A font shows in its own letters only if this website uses it (Familjen Grotesk and Figtree).'
+        hint: 'A font shows in its own letters only if this website uses it (Familjen Grotesk and Figtree, and in case studies Plus Jakarta Sans and Scheherazade New).'
         fields:
           - { name: name, label: Font name, widget: string }
           - { name: sample, label: Sample words, widget: string }
           - { name: use, label: What it is for, widget: string, required: false }
           - { name: link, label: Link to the font, widget: string, required: false }
+      - name: theme
+        label: Case study colours
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Used on the full page of a project that has case study sections. Leave empty to use the website colours.'
+        fields:
+          - { name: main, label: Dark sections, widget: color, allowInput: true, required: false }
+          - { name: background, label: Page background, widget: color, allowInput: true, required: false }
+          - { name: tint, label: Soft sections, widget: color, allowInput: true, required: false }
+          - { name: button, label: Buttons, widget: color, allowInput: true, required: false }
+      - name: coverScreens
+        label: Case study top screens
+        label_singular: Screen
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{alt}}'
+        hint: 'Three phone screens look best. Without them, the main picture is shown.'
+        fields:
+          - { name: image, label: Picture, widget: image }
+          - { name: alt, label: What the picture shows, widget: string }
+      - name: facts
+        label: Case study facts
+        label_singular: Fact
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{title}}: {{text}}'
+        fields:
+          - { name: title, label: Label, widget: string }
+          - { name: text, label: Text, widget: string }
+      - name: sections
+        label: Case study sections
+        label_singular: Section
+        widget: list
+        required: false
+        collapsed: true
+        hint: 'Adding sections turns the project page into a full case study. Drag to reorder.'
+        types:
+          - name: text
+            label: Text
+            widget: object
+            summary: '{{heading}}'
+            fields:
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: background, label: Background, widget: select, default: plain, options: &tones [{ label: Page background, value: plain }, { label: White, value: white }, { label: Soft, value: tint }, { label: Dark, value: main }] }
+          - name: points
+            label: Points or steps
+            widget: object
+            summary: '{{heading}}'
+            fields:
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: background, label: Background, widget: select, default: plain, options: *tones }
+              - { name: layout, label: Layout, widget: select, default: columns, options: [{ label: Columns, value: columns }, { label: List, value: list }, { label: Numbered steps, value: steps }] }
+              - name: items
+                label: Points
+                label_singular: Point
+                widget: list
+                summary: '{{title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text, required: false }
+              - name: screen
+                label: Phone screen beside the steps
+                widget: object
+                required: false
+                collapsed: true
+                fields: &screen
+                  - { name: image, label: Picture, widget: image, required: false }
+                  - { name: alt, label: What the picture shows, widget: string, required: false }
+                  - { name: title, label: Title, widget: string, required: false }
+                  - { name: text, label: Text, widget: text, required: false }
+          - name: screens
+            label: Screens
+            widget: object
+            summary: '{{heading}}'
+            fields:
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: background, label: Background, widget: select, default: plain, options: *tones }
+              - { name: device, label: Kind of screen, widget: select, default: phone, options: [{ label: Phone, value: phone }, { label: Computer, value: computer }] }
+              - { name: layout, label: Layout, widget: select, default: row, options: [{ label: In a row, value: row }, { label: Large with text beside, value: beside }, { label: Sideways scroll, value: slide }] }
+              - { name: items, label: Screens, label_singular: Screen, widget: list, summary: '{{title}}', fields: *screen }
+          - name: table
+            label: Table
+            widget: object
+            summary: '{{heading}}'
+            fields:
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: background, label: Background, widget: select, default: plain, options: *tones }
+              - { name: columns, label: Column names, widget: list, hint: 'Two or three names, separated by commas.' }
+              - name: rows
+                label: Rows
+                label_singular: Row
+                widget: list
+                summary: '{{a}}'
+                fields:
+                  - { name: a, label: First column, widget: string }
+                  - { name: b, label: Second column, widget: text, required: false }
+                  - { name: c, label: Third column, widget: text, required: false }
+          - name: style
+            label: Colours and fonts
+            widget: object
+            summary: '{{heading}}'
+            hint: 'Shows the Colours and Fonts of this project.'
+            fields:
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: background, label: Background, widget: select, default: white, options: *tones }
+              - { name: image, label: Picture underneath, widget: image, required: false }
+              - { name: alt, label: What the picture shows, widget: string, required: false }
 
   - name: pages
     label: Pages
